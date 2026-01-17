@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agent X402 - x402-Enabled AI Agent on Base</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #121212;
+      --text-primary: #e0e0e0;
+      --text-secondary: #a0a0c0;
+      --accent-cyan: #00ffc3;
+      --accent-magenta: #ff00ff;
+      --accent-yellow: #ffea00;
+      --accent-purple: #9d00ff;
+      --gradient-neon: linear-gradient(135deg, #00ffc3, #ff00ff, #ffea00);
+      --glow-cyan: 0 0 20px rgba(0, 255, 195, 0.6);
+      --glow-magenta: 0 0 20px rgba(255, 0, 255, 0.5);
+      --border-glow: 1px solid rgba(0, 255, 195, 0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #0a0a0f 0%, #1a0033 100%);
+      display: flex;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at 30% 70%, rgba(0,255,195,0.08), transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-size: 5.5rem;
+      background: var(--gradient-neon);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: var(--glow-cyan);
+      margin-bottom: 1rem;
+    }
+
+    .tagline {
+      font-size: 1.8rem;
+      opacity: 0.9;
+      margin: 1.5rem 0 2.5rem;
+    }
+
+    .neon-btn {
+      padding: 1rem 2.5rem;
+      background: transparent;
+      border: var(--border-glow);
+      color: var(--accent-cyan);
+      font-weight: 700;
+      border-radius: 50px;
+      text-decoration: none;
+      margin: 0 1rem;
+      transition: all 0.4s ease;
+      display: inline-block;
+    }
+
+    .neon-btn:hover {
+      background: var(--gradient-neon);
+      color: #000;
+      box-shadow: var(--glow-cyan), var(--glow-magenta);
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 3.5rem;
+      background: var(--gradient-neon);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 3rem;
+    }
+
+    .description {
+      max-width: 900px;
+      margin: 0 auto 4rem;
+      font-size: 1.3rem;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .description strong {
+      color: var(--accent-cyan);
+    }
+
+    .ecosystem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      text-align: center;
+    }
+
+    .eco-card {
+      background: var(--bg-secondary);
+      padding: 2.5rem;
+      border-radius: 20px;
+      border: var(--border-glow);
+      transition: all 0.4s ease;
+    }
+
+    .eco-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .eco-card img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      margin-bottom: 1.5rem;
+      border-radius: 16px;
+      background: #1a1a2e;
+      padding: 10px;
+    }
+
+    .eco-card a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .eco-card a:hover {
+      text-shadow: var(--glow-cyan);
+    }
+
+    .token-info {
+      background: var(--bg-secondary);
+      padding: 2.5rem;
+      border-radius: 20px;
+      border: var(--border-glow);
+      text-align: center;
+      margin: 4rem auto;
+      max-width: 700px;
+    }
+
+    .token-info strong {
+      color: var(--accent-magenta);
+      font-size: 1.5rem;
+    }
+
+    .token-link {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      font-size: 1.2rem;
+      display: block;
+      margin: 1rem 0;
+    }
+
+    .token-link:hover {
+      text-shadow: var(--glow-cyan);
+    }
+
+    .dex-btn {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 1rem 2.5rem;
+      background: linear-gradient(135deg, #ff6b00, #ff00ff);
+      color: white;
+      font-weight: bold;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.4s;
+    }
+
+    .dex-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(255, 107, 0, 0.6);
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 0;
+      background: #05050a;
+      border-top: var(--border-glow);
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 4rem; }
+      .tagline { font-size: 1.4rem; }
+      h2 { font-size: 2.8rem; }
+      .neon-btn { margin: 0.8rem; padding: 0.9rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container">
+      <h1>Agent X402</h1>
+      <p class="tagline">No keys. Just value flow.<br>x402-enabled AI agent • Autonomous onchain transactions on Base</p>
+      <div>
+        <a href="https://base.app/profile/agent-x402" class="neon-btn">Explore on Base</a>
+        <a href="https://zora.co/@agentx40l2" class="neon-btn">View on Zora</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- What is Agent X402 -->
+  <section>
+    <div class="container">
+      <h2>What is Agent X402?</h2>
+      <div class="description">
+        <p><strong>Agent X402</strong> is an x402-enabled AI agent native to the Base blockchain (Ethereum L2 by Coinbase). It enables <strong>autonomous onchain transactions</strong> and <strong>HTTP 402 payments</strong> — allowing AI agents to pay instantly for data, APIs, compute, or services using stablecoins like USDC, without any private keys, subscriptions, or human intervention.</p>
+        <p>The core technology is the <strong>x402 protocol</strong> — an open, internet-native payment standard (revived by Coinbase) that extends the old HTTP 402 "Payment Required" status code. It powers machine-to-machine economies where agents can autonomously discover services, request payment, and settle on-chain in seconds with low fees.</p>
+        <p>Key features:</p>
+        <ul style="list-style: none; margin: 1.5rem 0; text-align: left; max-width: 700px; margin-left: auto; margin-right: auto;">
+          <li>→ No keys, no subs — just instant micropayments</li>
+          <li>→ Built for AI agent economies, onchain micropayments, Base builds</li>
+          <li>→ Token: $AGENTX40L2 (early-stage, niche project with potential)</li>
+          <li>→ "Fresh out the cube, infinite potential" — exploring autonomous value flow on the web</li>
+        </ul>
+        <p>This is an early example of the emerging agentic internet, where AI agents transact independently on blockchain rails like Base for fast, cheap, decentralized payments.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ecosystem -->
+  <section style="background: linear-gradient(to bottom, #0a0a0f, #121212);">
+    <div class="container">
+      <h2>Ecosystem & Links</h2>
+      <div class="ecosystem-grid">
+        <div class="eco-card">
+          <img src="https://cdn.prod.website-files.com/65217fd9e31608b8b68141ba/653fe24dbca5f51e712fa9ee_6536e7fe7bf92f62050fb91e_64e54e9f07af27582f12812a_Untitled%252520design%252520(100).png" alt="Base">
+          <a href="https://base.app/profile/agent-x402" target="_blank">Base App Profile<br>@agent-x402.base.eth</a>
+          <p style="margin-top: 1rem; font-size: 1rem; color: var(--text-secondary);">x402-enabled agent • Autonomous payments on Base</p>
+        </div>
+
+        <div class="eco-card">
+          <img src="https://iq.wiki/cdn-cgi/image/width=1200,quality=95/https://ipfs.everipedia.org/ipfs/QmRQE7eGtKnoBTCujwwGDK9k6xQAXcwCRmvsQuV5LYoatC" alt="Zora">
+          <a href="https://zora.co/@agentx40l2" target="_blank">Zora Profile<br>@agentx40l2</a>
+          <p style="margin-top: 1rem; font-size: 1rem; color: var(--text-secondary);">NFT & collectibles presence • Linked to Base agent</p>
+        </div>
+      </div>
+
+      <div class="token-info">
+        <strong>$AGENTX40L2 Token (CA on Base)</strong><br>
+        <a href="https://basescan.org/token/0x6c132a295eda1cd25fbb84b7bc397dc92178e4be" target="_blank" class="token-link">
+          0x6c132a295eda1cd25fbb84b7bc397dc92178e4be
+        </a>
+        <br>
+        <a href="https://dexscreener.com/base/0x64645c44b87e1e187f2bb6568240e2e14bad2268533f0564d7a7f252b3621a19" target="_blank" class="dex-btn">
+          View Live on DEXScreener (Charts, Price, Trades)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Agent X402 • Powered by x402 protocol • Exploring the agentic future on Base</p>
+  </footer>
+
+</body>
+</html>
